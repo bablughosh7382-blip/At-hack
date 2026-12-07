@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>AT HACK | Cyber Security Learning</title>
+<style>
+:root{--bg:#080d18;--panel:#111c2c;--line:#263a52;--green:#39e6a5;--text:#eef6ff;--muted:#a6b8cf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#17384b 0,transparent 36%),var(--bg);color:var(--text);font:16px system-ui,Arial,sans-serif}
+header{max-width:1100px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line)}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px;color:var(--green)}.logo span{color:#fff}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{background:#15243a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 13px;font-weight:700;cursor:pointer}button:hover,.selected{border-color:var(--green);color:var(--green)}
+main{max-width:1100px;margin:auto;padding:34px 20px 60px}.hero{border:1px solid var(--line);border-radius:22px;padding:34px;background:linear-gradient(120deg,#142a40,#0d1727);display:grid;grid-template-columns:1.5fr .5fr;gap:15px;align-items:center}
+.kicker{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.05;margin:14px 0}.hero h1 span{color:var(--green)}p{line-height:1.7}.muted{color:var(--muted)}.symbol{text-align:center;font-size:100px;color:var(--green);text-shadow:0 0 28px #39e6a566}
+.cta{background:var(--green);color:#06130e;border:0;margin-top:10px}.section-title{margin:34px 0 15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.card .icon{font-size:28px}.card h3{margin:10px 0 5px}.card p{color:var(--muted);font-size:14px}.tag{display:inline-block;color:var(--green);border:1px solid #286b58;border-radius:20px;padding:5px 9px;font-size:11px}
+.panel{display:none;margin-top:20px}.panel.show{display:block}.lesson{padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}.lesson:last-child{border:0}
+footer{border-top:1px solid var(--line);text-align:center;padding:24px;color:var(--muted);font-size:13px}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;padding:24px}.symbol{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AT <span>HACK</span></div>
+  <nav>
+    <button class="selected" onclick="showTab('home',this)">হোম</button>
+    <button onclick="showTab('courses',this)">কোর্স</button>
+    <button onclick="showTab('practice',this)">প্র্যাকটিস</button>
+    <button onclick="showTab('about',this)">আমাদের সম্পর্কে</button>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div>
+      <div class="kicker">LEARN • PRACTICE • PROTECT</div>
+      <h1>Welcome to<br><span>AT HACK</span></h1>
+      <p class="muted">বাংলায় সাইবার সিকিউরিটি শেখো একদম শুরু থেকে। নেটওয়ার্কিং, Python, পাসওয়ার্ড সুরক্ষা এবং ওয়েব নিরাপত্তার প্রাথমিক ধারণা শেখার জায়গা।</p>
+      <button class="cta" onclick="showTab('courses',document.querySelectorAll('nav button')[1])">শেখা শুরু করো →</button>
+    </div>
+    <div class="symbol">⬡</div>
+  </section>
+
+  <h2 class="section-title">শেখার বিষয়</h2>
+  <section class="grid">
+    <article class="card"><div class="icon">🛡️</div><h3>Cyber Security</h3><p>অনলাইন নিরাপত্তা, অ্যাকাউন্ট সুরক্ষা এবং ব্যক্তিগত তথ্য রক্ষার নিয়ম।</p><span class="tag">BEGINNER</span></article>
+    <article class="card"><div class="icon">🌐</div><h3>Networking</h3><p>IP address, DNS, router এবং ইন্টারনেট কীভাবে কাজ করে তা শেখো।</p><span class="tag">BEGINNER</span></article>
+    <article class="card"><div class="icon">🐍</div><h3>Python Basics</h3><p>ভেরিয়েবল, শর্ত, লুপ ও ছোট প্রোগ্রাম লেখার প্রাথমিক ধারণা।</p><span class="tag">BEGINNER</span></article>
+  </section>
+
+  <section id="courses" class="panel">
+    <h2>📚 শেখার কোর্স</h2>
+    <div class="lesson">১. Cyber Security পরিচিতি — নিরাপদ ইন্টারনেট ব্যবহারের নিয়ম</div>
+    <div class="lesson">২. Password Safety — শক্তিশালী পাসওয়ার্ড ও 2-step verification</div>
+    <div class="lesson">৩. Networking Basics — IP, DNS ও router-এর ধারণা</div>
+    <div class="lesson">৪. Python Basics — প্রথম প্রোগ্রাম ও সাধারণ লজিক</div>
+    <p class="muted">প্রতিটি বিষয় ধীরে ধীরে শেখো এবং নিজের ডিভাইস বা অনুমতিপ্রাপ্ত ল্যাবেই অনুশীলন করো।</p>
+  </section>
+
+  <section id="practice" class="panel">
+    <h2>🧪 নিরাপদ প্র্যাকটিস</h2>
+    <p class="muted">নিজের অ্যাকাউন্ট ও ডিভাইস নিরাপদ রাখার জন্য এই চেকলিস্ট ব্যবহার করো:</p>
+    <div class="lesson">✓ প্রতিটি অ্যাকাউন্টে আলাদা শক্তিশালী পাসওয়ার্ড ব্যবহার করো</div>
+    <div class="lesson">✓ Two-factor authentication চালু রাখো</div>
+    <div class="lesson">✓ সন্দেহজনক লিংক বা ফাইল খুলো না</div>
+    <div class="lesson">✓ সফটওয়্যার ও ফোন আপডেট রাখো</div>
+    <p class="muted">শুধু নিজের বা স্পষ্ট অনুমতি পাওয়া সিস্টেমে পরীক্ষা করবে।</p>
+  </section>
+
+  <section id="about" class="panel">
+    <h2>AT HACK সম্পর্কে</h2>
+    <p class="muted">এটি একটি শিক্ষামূলক ডেমো ওয়েবসাইট। এখানে বাস্তব লগইন, অ্যাকাউন্ট তৈরি বা অনলাইন হ্যাকিং টুল নেই। এর উদ্দেশ্য হলো নিরাপদভাবে সাইবার সিকিউরিটি শেখা।</p>
+  </section>
+</main>
+<footer>© 2026 AT HACK • Learn responsibly. Protect everyone.</footer>
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  if(id!=='home')document.getElementById(id).classList.add('show');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+  if(btn)btn.classList.add('selected');
+  if(id!=='home')document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'});
+  else window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
