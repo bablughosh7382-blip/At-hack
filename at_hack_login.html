@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AT HACK Login</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#08111f;color:#eef5ff;font:16px system-ui}
+main{width:min(100%,440px)}header{text-align:center;margin-bottom:20px}h1{letter-spacing:3px;margin:5px}header p,.muted{color:#a9bad1}
+.card{background:#122039;border:1px solid #304563;border-radius:18px;padding:22px}
+.tabs{display:flex;gap:8px}button{border:0;border-radius:10px;padding:12px;background:#35d6a0;color:#06251c;font-weight:bold;cursor:pointer}
+.tabs button{flex:1;background:#263a58;color:#dce9fa}.tabs .active{background:#35d6a0;color:#06251c}
+label{display:block;margin:14px 0 6px;color:#c9d8eb}input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #405675;background:#091525;color:white;font:inherit}
+textarea{min-height:130px;font:12px monospace}.full{width:100%;margin-top:16px}.link{background:none;color:#9ccaff;margin-top:8px}.msg{min-height:25px;margin-top:12px;color:#35d6a0;overflow-wrap:anywhere}
+details{border-top:1px solid #304563;margin-top:16px;padding-top:14px}summary{color:#a9caff;cursor:pointer}.small{font-size:12px;line-height:1.5;color:#a9bad1}.hide{display:none!important}.user{padding:14px;background:#091525;border-radius:10px;overflow-wrap:anywhere}
+</style></head><body><main>
+<header><div style="font-size:34px">🛡️</div><h1>AT HACK</h1><p>LEARN • PRACTICE • PROTECT</p></header>
+<section class="card"><div id="authView">
+<h2 id="heading">Welcome back</h2><p class="muted" id="sub">Sign in to your account</p>
+<div class="tabs"><button id="loginTab" class="active" type="button">Login</button><button id="signupTab" type="button">Sign up</button></div>
+<form id="form"><label>Email address</label><input id="email" type="email" required placeholder="you@example.com">
+<label>Password (minimum 6 characters)</label><input id="password" type="password" minlength="6" required placeholder="Password">
+<button class="full" id="submit" type="submit">Login</button></form>
+<button class="link" id="reset" type="button">Forgot password?</button><div class="msg" id="msg"></div>
+<details><summary>First-time setup: connect Firebase</summary>
+<p class="small">Firebase Console → Project settings → Your apps → SDK setup and configuration → Config. Paste the complete firebaseConfig object below. Never paste your Google password here.</p>
+<label>Firebase config object</label><textarea id="config" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };'></textarea>
+<button class="full" id="save" type="button">Save Firebase config on this device</button>
+<p class="small">For sign-in, publish this page on Firebase Hosting or another authorized HTTPS domain. Opening it directly from Downloads may not work.</p></details>
+</div>
+<div id="dash" class="hide"><h2>AT HACK Dashboard</h2><p class="muted">You are signed in.</p><div class="user"><b>Account</b><div id="who"></div></div><button class="full" id="logout">Logout</button></div>
+</section><p class="small">Learn cybersecurity safely. Only practice on accounts and devices you own or have permission to test.</p>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+const $=id=>document.getElementById(id);let auth=null,mode="login";
+const saved=localStorage.getItem("athack-config");if(saved)$("config").value=saved;
+function say(t,err=false){$("msg").textContent=t;$("msg").style.color=err?"#ff9999":"#35d6a0"}
+function parse(s){s=s.trim().replace(/^const\\s+firebaseConfig\\s*=\\s*/,"").replace(/;\\s*$/,"");let c=JSON.parse(s);if(!c.apiKey||!c.authDomain||!c.projectId||!c.appId)throw Error("Config অসম্পূর্ণ।");return c}
+function connect(s){auth=getAuth(initializeApp(parse(s),"athack-"+Date.now()));onAuthStateChanged(auth,u=>{ $("authView").classList.toggle("hide",!!u);$("dash").classList.toggle("hide",!u);if(u)$("who").textContent=u.email||"Signed in";});}
+function ensure(){try{if(!auth)connect($("config").value||localStorage.getItem("athack-config")||"");return true}catch(e){say(e.message,true);return false}}
+$("save").onclick=()=>{try{parse($("config").value);localStorage.setItem("athack-config",$("config").value.trim());connect($("config").value);say("Firebase config saved. এখন Login বা Sign up করো।")}catch(e){say(e.message,true)}};
+function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("signupTab").classList.toggle("active",m==="signup");$("heading").textContent=m==="login"?"Welcome back":"Create account";$("sub").textContent=m==="login"?"Sign in to your account":"Create your AT HACK account";$("submit").textContent=m==="login"?"Login":"Create account";say("")}
+$("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
+$("form").onsubmit=async e=>{e.preventDefault();if(!ensure())return;try{let email=$("email").value.trim(),pw=$("password").value;if(mode==="signup")await createUserWithEmailAndPassword(auth,email,pw);else await signInWithEmailAndPassword(auth,email,pw);say("সফল হয়েছে!")}catch(e){say(e.code==="auth/invalid-credential"?"ইমেইল বা পাসওয়ার্ড ভুল।":e.code==="auth/email-already-in-use"?"এই ইমেইলে অ্যাকাউন্ট আছে।":e.code==="auth/weak-password"?"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।":e.message,true)}};
+$("reset").onclick=async()=>{if(!ensure())return;let email=$("email").value.trim();if(!email)return say("আগে Email address লেখো।",true);try{await sendPasswordResetEmail(auth,email);say("Password reset email পাঠানো হয়েছে।")}catch(e){say(e.message,true)}};
+$("logout").onclick=()=>signOut(auth);
+</script></body></html>
